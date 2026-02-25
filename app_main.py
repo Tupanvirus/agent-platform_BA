@@ -194,7 +194,7 @@ def search_pubmed(drug_name, max_results=3):
 
 # --- Функция генерации синопсиса ---
 def generate_synopsis(inn, form, dose, cv, regimen, design, N, rsabe, gender, age_min, age_max, other):
-    api_key = 'your_token'
+    api_key = os.getenv('GIGACHAT_API')
     if not api_key:
         return "❌ Ключ GigaChat не найден. Добавьте его в файл .env."
     
@@ -1229,7 +1229,7 @@ n  36,   adj. alpha: 0.03670 (power 0.8005), TIE: 0.05000
 """
     try:
         with GigaChat(
-            credentials = "your_token",
+            credentials = os.getenv('GIGACHAT_API'),
             verify_ssl_certs=False,
             timeout=60
             ) as client:
@@ -1368,3 +1368,4 @@ if submit:
     )
 else:
     st.info("👈 Заполните параметры слева и нажмите кнопку.")
+
